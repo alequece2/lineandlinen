@@ -45,12 +45,10 @@ body.home:not(.spacesp){background:var(--stone)}
 .choice .spaces .lbl{margin-right:-.45em}
 .choice .side:hover .lbl{color:#fff;letter-spacing:.6em}
 .choice .spaces:hover{background:rgba(204,188,198,.18)}
-.choice .art{cursor:default}
-.choice .soon{position:absolute;left:100px;top:calc(50% + 26px);font-size:10px;letter-spacing:.2em;color:rgba(255,255,255,0);transition:color .4s}
-.choice .art:hover .soon,.choice .art.tap .soon{color:rgba(255,255,255,.6)}
-.choice .lbl,.choice .soon{opacity:0;transition:opacity .8s ease,color .4s,letter-spacing .6s var(--ease)}
+.choice .art:hover{background:rgba(255,255,255,.05)}
+.choice .lbl{opacity:0;transition:opacity .8s ease,color .4s,letter-spacing .6s var(--ease)}
 body.ready .choice .lbl{opacity:1}
-body.ready .choice .soon{opacity:1}
+body.go.toart .veil{background:var(--stone)}
 .veil{position:fixed;inset:0;z-index:30;background:var(--brand);opacity:0;pointer-events:none;transition:opacity .6s ease}
 body.go .veil{opacity:1}
 
@@ -168,6 +166,38 @@ body.contact .tsub a:hover,body.contact .tsub a[aria-current="true"],body.contac
 .cbox a{transition:color .3s}
 .cbox a:hover{text-decoration:underline;text-underline-offset:.35em;text-decoration-thickness:1px}
 
+/* ---------- ART: texto junto ao centro, pinturas a flutuar à volta (fundo do lado ART da entrada) ---------- */
+body.artp{background:var(--stone);color:#fff}
+/* fundo desenhado (gerar_fundo_art.py) numa camada fixa própria: não repinta ao fazer scroll */
+.abg{position:fixed;inset:0;z-index:-1;background:url(art-fundo.webp) center/cover no-repeat;pointer-events:none;will-change:transform;transform:translateZ(0)}
+.abar{display:flex;justify-content:space-between;align-items:center;padding:25px 100px 31px}
+.abar a{transition:opacity .3s}.abar a:hover{opacity:.7}
+.aspaces{letter-spacing:.3em}
+.aflow{position:relative;margin:0 100px;padding:22vh 0 60vh}
+.atxt{width:40%;margin:0 auto;position:relative;z-index:2}
+.ah{font-size:.75rem;font-weight:500;letter-spacing:.3em;margin-bottom:56px}
+.ap{font-weight:400;letter-spacing:1.8px;line-height:1.85;color:rgba(255,255,255,.84);will-change:transform}
+.ap+.ap,.af+.ap{margin-top:1.6em}
+.af{position:absolute;margin:0;will-change:transform,filter;filter:blur(var(--mb,0px))}
+.af .rv{position:relative;overflow:hidden;width:100%;height:100%;background:#555049}
+.af img{position:absolute;left:0;top:-10%;width:100%;height:120%;object-fit:cover;filter:brightness(.72) saturate(.75) contrast(1.05);transition:filter 1.6s ease}
+.af:hover img{filter:none}
+.af.land{aspect-ratio:4/3}.af.tall{aspect-ratio:2/3}.af.sq{aspect-ratio:1}
+.af.band{aspect-ratio:7/2}
+/* ?forma=curvas: todas as pinturas com contornos orgânicos (para comparar com os retângulos) */
+body.curvas .af .rv{border-radius:62% 38% 55% 45% / 48% 58% 42% 52%}
+body.curvas .af:nth-of-type(2n) .rv{border-radius:40% 60% 38% 62% / 60% 42% 58% 40%}
+body.curvas .af:nth-of-type(3n) .rv{border-radius:55% 45% 70% 30% / 35% 60% 40% 65%}
+body.curvas .af.band .rv{border-radius:120px 40px 140px 30px / 60px 90px 50px 80px}
+.rv{opacity:0;transform:translateY(24px);transition:opacity 1.6s ease,transform 1.6s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.ap.rv{transform:none;transition:opacity 1.6s ease}
+/* ecrãs onde o texto cabe inteiro: o texto fica parado ao centro e as pinturas passam a flutuar à volta */
+.aflow.stick{padding:0;height:300vh}
+.aflow.stick .atxt{position:sticky;top:calc(50vh - var(--th) / 2)}
+.aflow.stick .ap.in{opacity:.38;transition:opacity 1.2s ease}
+.aflow.stick .ap.in.lit{opacity:1}
+
 /* ---------- rodapé ---------- */
 .foot{background:var(--brand);color:var(--ink);font-size:.75rem;font-weight:500;letter-spacing:.15em;padding:10px 100px;text-transform:uppercase;line-height:12px;position:relative;z-index:3}
 .foot ul{display:flex;justify-content:flex-start}
@@ -239,7 +269,14 @@ body.list .lang button.on,body.contact .lang button.on,body.spacesp .lang button
   .choice{flex-direction:column}
   .choice .side{width:100%;height:50%}
   .choice .art{padding-left:30px}.choice .spaces{padding-right:30px}
-  .choice .soon{left:30px}
+  .abar{padding:20px 30px}
+  .aflow{margin:0 30px;padding:70px 0 100px;display:flex;flex-direction:column}
+  .atxt{display:contents}
+  .ah{margin-bottom:36px}
+  .af{position:relative;inset:auto!important;width:78%!important;margin:44px 0}
+  .af:nth-of-type(even){margin-left:auto}
+  .ap{margin-top:1.6em}
+  .af.band,.af.land{width:100%!important}
   .choice .lbl{font-size:16px}
   .phero.board img{padding:80px 4% 30px}
   .slist li{flex-wrap:wrap}
